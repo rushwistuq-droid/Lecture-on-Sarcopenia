@@ -6,7 +6,7 @@
 
 ```
 slides/
-  sarcopenia_lecture_2025.pptx   # 講演スライド（17枚・30分想定）
+  sarcopenia_lecture_2025.pptx   # 講演スライド（15枚・30分想定）
 
 docs/
   research/
@@ -45,7 +45,7 @@ python3 scripts/generate_slides.py
 | 4 | 介入と在宅チーム医療 | 5分 |
 | 5 | ケーススタディ（1例）・ご紹介のお願い | 8分 |
 
-スライド枚数：**17枚**（タイトル・まとめ含む）
+スライド枚数：**15枚**（タイトル・まとめ含む）
 
 ## 主要データ出典
 
