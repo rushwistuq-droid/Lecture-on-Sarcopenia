@@ -175,69 +175,86 @@ def create_presentation():
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_bg(slide, PRIMARY)
 
-    txBox = slide.shapes.add_textbox(Inches(0.8), Inches(1.5), Inches(8.4), Inches(1.2))
+    txBox = slide.shapes.add_textbox(Inches(0.8), Inches(1.3), Inches(8.4), Inches(1.0))
     tf = txBox.text_frame
     p = tf.paragraphs[0]
-    p.text = "2025年 新基準で考える"
-    p.font.size = Pt(24)
+    p.text = "マルチモビディティ時代の"
+    p.font.size = Pt(22)
     p.font.color.rgb = SECONDARY
     p.alignment = PP_ALIGN.CENTER
 
-    txBox2 = slide.shapes.add_textbox(Inches(0.8), Inches(2.5), Inches(8.4), Inches(1.5))
+    txBox2 = slide.shapes.add_textbox(Inches(0.8), Inches(2.2), Inches(8.4), Inches(1.8))
     tf2 = txBox2.text_frame
     p2 = tf2.paragraphs[0]
-    p2.text = "サルコペニアと\nMuscle Health"
-    p2.font.size = Pt(44)
+    p2.text = "フレイル・サルコペニア\n2026 最新アップデート"
+    p2.font.size = Pt(40)
     p2.font.bold = True
     p2.font.color.rgb = WHITE
     p2.alignment = PP_ALIGN.CENTER
 
-    txBox3 = slide.shapes.add_textbox(Inches(0.8), Inches(4.5), Inches(8.4), Inches(1.5))
+    txBox3 = slide.shapes.add_textbox(Inches(0.8), Inches(4.3), Inches(8.4), Inches(1.2))
     tf3 = txBox3.text_frame
     p3 = tf3.paragraphs[0]
-    p3.text = "〜 在宅で暮らし続ける力を、地域で守る 〜"
+    p3.text = "〜 在宅医療で Muscle Health を守る 〜"
     p3.font.size = Pt(20)
     p3.font.color.rgb = SECONDARY
     p3.alignment = PP_ALIGN.CENTER
 
-    txBox4 = slide.shapes.add_textbox(Inches(0.8), Inches(5.8), Inches(8.4), Inches(1))
+    txBox4 = slide.shapes.add_textbox(Inches(0.8), Inches(5.6), Inches(8.4), Inches(1.2))
     tf4 = txBox4.text_frame
     p4 = tf4.paragraphs[0]
-    p4.text = "【院名を記載】在宅医療クリニック\n対象：ケアマネジャー・訪問看護師・病院連携室スタッフ"
+    p4.text = "【院名】在宅医療クリニック\n対象：ケアマネジャー・訪問看護師・病院連携室スタッフ"
     p4.font.size = Pt(16)
     p4.font.color.rgb = WHITE
     p4.alignment = PP_ALIGN.CENTER
 
-    # ===== SLIDE 2: Agenda (30 min) =====
+    # ===== SLIDE 2: Agenda =====
     add_bullet_slide(prs, "本日の内容（30分）", [
-        "1. 2025年基準改定 — なぜ今サルコペニアか（5分）",
+        "1. フレイルとサルコペニア — 2025/2026年基準改定（5分）",
         "2. 在宅利用者のリスクと現場のサイン（5分）",
-        "3. 見つける・診断する — スクリーニングとAWGS 2025（7分）",
-        "4. 介入と在宅チーム医療（5分）",
-        "5. ケーススタディ・ご紹介のお願い（8分）",
+        "3. 見つける・診断する — AWGS 2025（6分）",
+        "4. 多疾患時代の実践 — ポリファーマシー・栄養・社会参加（7分）",
+        "5. 在宅医療での介入・ケーススタディ・ご紹介（7分）",
     ], subtitle="【院名】在宅医療クリニック")
 
-    # ===== Part 1: AWGS 2025 =====
-    add_bullet_slide(prs, "サルコペニアとは？ — 2025年の転換", [
-        "加齢・不活動・栄養不足・疾患により筋肉量と筋力が低下",
-        "2025年：「サルコペニア」→「Muscle Health（筋肉の健康）」へ",
+    # ===== SLIDE 3: Frailty vs Sarcopenia =====
+    add_bullet_slide(prs, "2つの概念のおさらい", [
+        "■ フレイル（虚弱）",
+        "  身体的・認知的・社会的な活力が低下した状態",
+        "  要介護・寝たきりリスクが高い — しかし適切な介入で「可逆性」がある",
         "",
-        "■ 2025年11月 AWGS 2025 発表（Nature Aging）",
-        "■ 2025年4月 国内初「栄養管理ガイドライン2025」刊行",
+        "■ サルコペニア",
+        "  筋肉量・筋力の低下 → 転倒・骨折の直接原因",
+        "  フレイルの中核的要素。両者が連鎖して要介護度を押し上げる",
+        "",
+        "→ 在宅現場では「どちらか一方」ではなく、両方の視点が必要",
     ])
 
-    add_table_slide(prs, "AWGS 2019 → 2025 主要変更点",
+    # ===== SLIDE 4: AWGS table =====
+    add_table_slide(prs, "AWGS 2019 → 2025 診断基準の変遷",
         ["項目", "AWGS 2019", "AWGS 2025"],
         [
-            ["確定診断", "低筋肉量＋(低筋力 or 低身体機能)", "低筋肉量＋低筋力"],
-            ["身体機能", "診断基準", "アウトカム（治療目標）"],
-            ["対象年齢", "主に65歳以上", "50〜64歳の基準も新設"],
-            ["筋肉量評価", "身長²補正のみ", "BMI補正を追加"],
+            ["対象年齢", "65歳以上", "50〜64歳まで拡大"],
+            ["確定診断", "筋量＋(筋力 or 身体機能)", "筋量＋筋力の2点のみ"],
+            ["身体機能", "診断の必須項目", "アウトカム指標へ"],
+            ["筋肉量評価", "身長²補正", "BMI補正も追加"],
         ],
-        subtitle="→ 歩けるうちに、握力低下の段階で介入できる"
+        subtitle="50代からの Muscle Health 介入が2026年以降の新常識"
     )
 
-    # ===== Part 2: Data & signs =====
+    # ===== SLIDE 5: AWGS 2025 simplified =====
+    add_bullet_slide(prs, "AWGS 2025：診断の簡素化と早期発見", [
+        "■ 確定診断：「低筋力（握力）」＋「低筋量（BIA等）」",
+        "  → 歩行速度に関わらず確定。現場の判断スピードが向上",
+        "",
+        "■ 指輪っかテストが正式なスクリーニングに",
+        "  訪問時のふくらはぎ周囲長（男<34cm / 女<33cm）がより重要に",
+        "",
+        "■ 身体機能（歩行速度等）は介入効果の「アウトカム」",
+        "  → 歩けるうちに、握力低下の段階で介入できる",
+    ])
+
+    # ===== SLIDE 6: Risk data =====
     add_table_slide(prs, "在宅利用者のリスク — データ",
         ["", "数値", "出典・注"],
         [
@@ -246,75 +263,129 @@ def create_presentation():
             ["要介護化リスク", "男1.6倍 / 女1.7倍", "vs 非サルコペニア"],
             ["死亡リスク", "男2.0倍 / 女2.3倍", "5.8年追跡研究"],
         ],
-        subtitle="在宅利用者の半数以上が該当しうる — 見逃すと予後に直結"
+        subtitle="リスクは高い — だが早期介入で改善の余地がある"
     )
 
+    # ===== SLIDE 7: Signs =====
     add_bullet_slide(prs, "現場で気づくサイン → 早期紹介のチャンス", [
         "■ 栄養：「肉が重い」、6ヶ月で体重5%以上（目安3kg）減少",
         "■ 機能：歩行速度低下、椅子立ち困難、年2回以上の転倒",
+        "■ 心理・社会：意欲低下、孤立、閉じこもり",
         "■ その他：握力低下、介護度上昇の原因不明",
         "",
-        "→ 介護サービス追加だけでは根本原因に届かない",
-        "→ しかし早期の栄養＋運動介入で改善の余地がある（後述）",
+        "→ サービス追加だけでは届かない。在宅医療への連携が必要",
     ])
 
-    # ===== Part 3: Screening & diagnosis =====
+    # ===== SLIDE 8: Screening =====
     add_bullet_slide(prs, "スクリーニング — 日常業務でできること", [
         "■ KCL（基本チェックリスト）",
-        "  介護予防事業で使用中 → 追加コストなし",
-        "  特定5項目＋年齢でAUC 0.922（AWGS2019基準・地域在住者）",
+        "  特定5項目＋年齢 AUC 0.922（AWGS2019基準・地域在住者）",
         "  注目：低栄養・運動器・日常生活関連動作",
         "",
-        "■ SARC-F（AWGS2025も推奨）合計≥4点 → 疑い",
+        "■ SARC-F（AWGS2025推奨）合計≥4点 → 疑い",
+        "■ 指輪っかテスト（AWGS2025正式採用）",
         "■ 握力：65歳以上 男<28kg / 女<18kg（訪看で測定可）",
-        "■ 指輪っかテスト・下腿周囲径（男<34cm / 女<33cm）",
     ])
 
+    # ===== SLIDE 9: Diagnosis flow + cutoffs =====
     add_bullet_slide(prs, "AWGS 2025 診断フロー", [
-        "① スクリーニング（KCL / SARC-F / 危険因子）",
+        "① スクリーニング（KCL / SARC-F / 指輪っか / 危険因子）",
         "② 握力測定 → 低下で「可能性あり（低筋力）」※確定診断ではない",
+        "   65歳以上：男<28kg / 女<18kg ｜ 50-64歳：男<34kg / 女<20kg",
         "③ 筋肉量（BIA or DXA）→ 低筋力＋低筋肉量で「サルコペニア」確定",
         "④ 身体機能（歩行速度等）→ 介入効果のアウトカム",
         "",
         "地域（ケアマネ・訪看）：①② ／ 在宅医療クリニック：③④＋介入",
     ])
 
-    add_table_slide(prs, "握力カットオフ（AWGS 2025）",
-        ["年齢", "男性", "女性"],
-        [
-            ["65歳以上", "< 28 kg", "< 18 kg"],
-            ["50〜64歳", "< 34 kg", "< 20 kg"],
-        ],
-    )
+    # ===== SLIDE 10: Geriatric triangle =====
+    add_bullet_slide(prs, "老年医学の三角形 — 悪循環を断つ", [
+        "この3要素が双方向に影響し合う「負のループ」を多職種で監視",
+        "",
+        "■ マルチモビディティ（多疾患併存）",
+        "  併存疾患の増悪が処方を複雑化",
+        "■ ポリファーマシー（多剤内服）",
+        "  転倒・食欲低下・活動性低下の引き金",
+        "■ フレイル",
+        "  脆弱性がさらに疾患管理を困難にする",
+        "",
+        "→ サルコペニアはこの三角形の中で加速する",
+    ])
 
-    # ===== Part 4: Intervention =====
-    add_bullet_slide(prs, "リスクは高い — しかし在宅医療で改善の余地がある", [
-        "■ 2025栄養ガイドライン【Grade A】",
-        "  タンパク質＋運動療法の併用（どちらか一方では不十分）",
+    # ===== SLIDE 11: Polypharmacy =====
+    add_bullet_slide(prs, "ポリファーマシー管理 — 現場でできること", [
+        "「食欲不振」「ふらつき」を見たら、まず薬剤を疑う",
+        "",
+        "■ 情報の一元化：お薬手帳の確認、OTC・サプリの把握",
+        "■ 優先順位：QOLを下げる薬剤（傾眠・食欲低下）を特定",
+        "■ 段階的介入：一度に減らさず、離脱症状をモニタリング",
+        "■ 在宅医への相談：減薬・処方見直しは医師と連携",
+    ], subtitle="訪問看護・ケアマネの役割")
+
+    # ===== SLIDE 12: 3 elements =====
+    add_bullet_slide(prs, "運動・栄養・社会参加 — 3つそろうと効果大", [
+        "■ 東京都健康長寿医療センター研究（65-84歳、3.6年追跡）",
+        "  3要素すべて実践 → 要介護化リスク 46%低減",
+        "  2要素実践 → 35%低減",
+        "",
+        "■ フレイル予防の「ちょい足し」",
+        "  既存のサロン・趣味活動に5〜10分の運動・栄養チェックを追加",
+        "",
+        "■ 在宅医療＋地域資源の接続が鍵",
+    ])
+
+    # ===== SLIDE 13: Intervention =====
+    add_bullet_slide(prs, "介入 — 2025栄養ガイドライン【Grade A】", [
+        "■ タンパク質＋運動療法の併用（どちらか一方では不十分）",
         "  1食25g または 1.2 g/kg/日、朝昼晩バランス良く",
         "",
         "■ 75歳以上でも「可逆的な可能性が高い」（ガイドライン2025）",
         "  ※すべての症例で改善が保証されるわけではない",
         "",
-        "■ 在宅医療クリニックだからできる介入",
+        "■ 在宅医療クリニックの役割",
         "  医師（診断・BIA）＋管理栄養士（食事）＋訪看（運動）",
-        "  → 当院が多職種カンファのハブとなり、地域で継続支援",
     ])
 
-    # ===== Part 5: Case & referral =====
+    # ===== SLIDE 14: 2026 nutrition rules =====
+    add_bullet_slide(prs, "重要：2026年6月 栄養剤処方ルールの厳格化", [
+        "■ 「とりあえずエンシュア・ラコール」の時代が終了",
+        "  入院外への経口処方は原則算定不可",
+        "  例外時もレセプトに医学的根拠の記載が必須",
+        "",
+        "■ 加齢による食欲低下のみでは保険適用困難",
+        "  手術後・経管栄養・医師が認める重篤な病状が必要",
+        "",
+        "■ 現場の対応シフト",
+        "  口腔評価・調理工夫・ONS食品（メイバランス等）・食事指導へ",
+        "  → 管理栄養士による在宅栄養ケアの重要性が増す",
+    ])
+
+    # ===== SLIDE 15: CGA + home care =====
+    add_table_slide(prs, "CGA（高齢者総合機能評価）と在宅医療の役割",
+        ["評価領域", "着眼点", "担当"],
+        [
+            ["ADL/IADL", "移動・家事・自立度", "ケアマネ"],
+            ["認知・心理", "意欲低下・認知変動", "訪看・医師"],
+            ["栄養・嚥下", "体重減・むせ・食事量", "管理栄養士"],
+            ["社会環境", "孤立・支援者・経済", "地域包括"],
+        ],
+        subtitle="当院が多職種カンファのハブとなり、CGAに基づく介入を実施"
+    )
+
+    # ===== SLIDE 16: Case study =====
     add_bullet_slide(prs, "ケーススタディ：Aさん（82歳・要支援1・独居）", [
         "■ きっかけ：3ヶ月で体重3kg減、「肉が重い」、先月転倒",
         "  ケアプランは介護時間延長のみ → 根本原因に届かず",
         "",
-        "■ 紹介後の介入",
-        "  管理栄養士：1食25gタンパク質の具体メニュー",
-        "  訪看：椅子立ち等のレジスタンス運動",
-        "  医師：BIA・握力モニタリング",
+        "■ 紹介後の介入（在宅チーム医療）",
+        "  医師：BIA・握力評価 ／ 管理栄養士：1食25gタンパク質の具体メニュー",
+        "  訪看：椅子立ち等のレジスタンス運動 ／ ケアマネ：プラン調整",
         "",
         "■ 3ヶ月後：握力改善、転倒なし、食事量回復、要支援1維持",
         "  ※モデルケース（数値は講演用の例）",
     ], subtitle="こんな方がいませんか？")
 
+    # ===== SLIDE 17: Referral checklist =====
     add_bullet_slide(prs, "こんな方は、ぜひご紹介ください", [
         "□ 6ヶ月で体重3kg以上（5%以上）減少",
         "□ 食事量・食欲の減少",
@@ -322,33 +393,37 @@ def create_presentation():
         "□ 過去1年に2回以上の転倒",
         "□ KCLで低栄養・運動器項目に複数「はい」",
         "□ 退院後の機能低下 / 介護度上昇の原因不明",
+        "□ 食欲低下＋多剤内服（ポリファーマシー）",
         "",
-        "※ 2項目以上該当 → 紹介を推奨（チェックリストを配布）",
+        "※ 2項目以上該当 → 紹介を推奨",
     ])
 
+    # ===== SLIDE 18: Referral flow =====
     add_bullet_slide(prs, "紹介の流れ・当院の体制", [
         "① ケアマネ / 訪看 / 連携室 → 当院へ連絡（FAX・電話）",
-        "② 訪問診療・初回評価（握力・BIA・栄養アセスメント）",
+        "② 訪問診療・初回評価（握力・BIA・栄養・CGA）",
         "③ 多職種カンファ → ケアプランに反映",
-        "④ 3ヶ月後に再評価（身体機能の改善確認）",
+        "④ 3ヶ月後に再評価（身体機能・栄養状態の改善確認）",
         "",
         "■ 連絡先：TEL【電話番号】 FAX【FAX番号】 担当【担当者名】",
     ])
 
-    # ===== Closing =====
-    add_bullet_slide(prs, "まとめ", [
-        "① サルコペニアは死亡・要介護リスクを高める — データが示す深刻さ",
-        "② しかし早期の栄養＋運動介入で改善の余地がある",
-        "③ 在宅医療チームが自宅で評価・介入・再評価まで一貫して実施",
+    # ===== SLIDE 19: Summary + action plan =====
+    add_bullet_slide(prs, "まとめ — 明日からのアクションプラン", [
+        "① リスクはデータが示す通り深刻 — しかし早期介入で改善の余地",
+        "② 早期発見：指輪っかテスト・KCL・握力をルーティン化",
+        "③ ポリファーマシー：食欲低下・ふらつき → 薬剤を疑い医師へ",
+        "④ 栄養：医薬品より口腔・食事・調理のトータルケアへ",
+        "⑤ 在宅医療へ：評価・介入・再評価を自宅で一貫して実施",
         "",
-        "KCL・握力・転倒歴 — 日常業務で気づいたら、ぜひ当院へご紹介ください。",
+        "気になる方がいらっしゃいましたら、ぜひ当院へご紹介ください。",
     ])
 
-    # ===== Thank you =====
+    # ===== SLIDE 20: Thank you =====
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     set_slide_bg(slide, PRIMARY)
 
-    txBox = slide.shapes.add_textbox(Inches(1), Inches(2.5), Inches(8), Inches(1.5))
+    txBox = slide.shapes.add_textbox(Inches(1), Inches(2.2), Inches(8), Inches(1.5))
     tf = txBox.text_frame
     p = tf.paragraphs[0]
     p.text = "ご清聴ありがとうございました"
@@ -357,13 +432,21 @@ def create_presentation():
     p.font.color.rgb = WHITE
     p.alignment = PP_ALIGN.CENTER
 
-    txBox2 = slide.shapes.add_textbox(Inches(1), Inches(4.2), Inches(8), Inches(2))
+    txBox2 = slide.shapes.add_textbox(Inches(1), Inches(3.8), Inches(8), Inches(1.0))
     tf2 = txBox2.text_frame
     p2 = tf2.paragraphs[0]
-    p2.text = "【院名】在宅医療クリニック\nTEL: 【電話番号】  FAX: 【FAX番号】\n【住所】"
-    p2.font.size = Pt(18)
+    p2.text = "質疑応答・意見交換"
+    p2.font.size = Pt(20)
     p2.font.color.rgb = SECONDARY
     p2.alignment = PP_ALIGN.CENTER
+
+    txBox3 = slide.shapes.add_textbox(Inches(1), Inches(5.0), Inches(8), Inches(1.5))
+    tf3 = txBox3.text_frame
+    p3 = tf3.paragraphs[0]
+    p3.text = "【院名】在宅医療クリニック\nTEL: 【電話番号】  FAX: 【FAX番号】\n【住所】"
+    p3.font.size = Pt(18)
+    p3.font.color.rgb = SECONDARY
+    p3.alignment = PP_ALIGN.CENTER
 
     return prs
 
