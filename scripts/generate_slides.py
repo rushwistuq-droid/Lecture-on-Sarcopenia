@@ -15,6 +15,69 @@ DARK = RGBColor(0x2C, 0x3E, 0x50)
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
 LIGHT_BG = RGBColor(0xF0, 0xF4, 0xF7)
 
+# Speaker notes per slide (presentation version; slide text stays minimal)
+SPEAKER_NOTES = [
+    # Slide 1: Title
+    "【0:00-1:00】テーマ提示。「Muscle Health」「見えない原因」に触れる。\n"
+    "聴衆への問い：食事量減・転倒増の利用者はいないか？",
+    # Slide 2: Agenda
+    "【1:00-2:00】5パート・30分の全体像。後半はケースと紹介があることを強調。",
+    # Slide 3: Frailty vs Sarcopenia
+    "【2:00-4:00】フレイル＝可逆性あり。サルコペニア＝筋肉・転倒の直接原因。\n"
+    "両方の視点が必要と強調。",
+    # Slide 4: AWGS table
+    "【4:00-6:00】4変更点を順に。50代拡大、診断簡素化、身体機能→アウトカム、BMI補正。\n"
+    "「歩けるうちに動ける」の根拠。",
+    # Slide 5: AWGS simplified
+    "【6:00-8:00】確定診断は握力＋筋量。指輪っかテストを実演すると効果的。\n"
+    "身体機能はアウトカムであることを再確認。",
+    # Slide 6: Risk data
+    "【8:00-10:00】要介護で半数以上。リスク数値の後に必ず「改善の余地」を添える。",
+    # Slide 7: Signs
+    "【10:00-12:00】4カテゴリ。聴衆への問い：「肉が重い」と言われた利用者は？\n"
+    "サービス追加だけでは届かない→在宅医療連携。",
+    # Slide 8: Screening
+    "【12:00-14:00】KCLは追加コストなし。訪看は握力・体重を毎回記録している点に接続。",
+    # Slide 9: Diagnosis flow
+    "【14:00-16:00】4ステップと職種分担。握力低下だけでは確定ではないと明言。\n"
+    "50-64歳カットオフ（男34/女20）を口頭補足。",
+    # Slide 10: Geriatric triangle
+    "【16:00-17:30】多疾患・多剤・フレイルの悪循環。サルコペニアはここで加速。",
+    # Slide 11: Polypharmacy
+    "【17:30-19:00】「食欲不振・ふらつき→まず薬剤を疑う」を覚えて帰ってもらう。\n"
+    "減薬判断は医師、連携のきっかけを作るのが訪看・ケアマネの役割。",
+    # Slide 12: 3 elements
+    "【19:00-20:30】3要素で46%低減。「ちょい足し」は現場で実践しやすいメッセージ。",
+    # Slide 13: Intervention
+    "【20:30-22:00】Grade Aはタンパク質＋運動。管理栄養士不在を明言し信頼構築。\n"
+    "地域栄養専門職との連携を説明。",
+    # Slide 14: 2026 nutrition rules
+    "【22:00-23:30】2026年6月ルール厳格化。食事・口腔ケア・調理工夫へのシフト。",
+    # Slide 15: CGA
+    "【23:30-24:30】当院がカンファのハブ。多職種連携の全体像。",
+    # Slide 16: Case study
+    "【24:30-26:30】Aさんのストーリー。サービス追加だけでは届かない。\n"
+    "※モデルケースであることを明言。",
+    # Slide 17: Referral checklist
+    "【26:30-27:30】2項目以上で紹介推奨。配布チェックリストを手渡し。",
+    # Slide 18: Referral flow
+    "【27:30-28:30】紹介の流れと連絡先。FAX・電話どちらでも可。",
+    # Slide 19: Summary
+    "【28:30-29:30】5つのアクションを順に。最後に「ご紹介ください」。",
+    # Slide 20: Thank you
+    "【29:30-】感謝と質疑へ。連絡先再提示。\n"
+    "想定Q：CT不要/BIA可、紹介費用、家族反対時は可逆性データ共有。",
+]
+
+
+def add_speaker_notes(prs):
+    """Attach speaker notes to each slide."""
+    for i, slide in enumerate(prs.slides):
+        if i < len(SPEAKER_NOTES):
+            notes_slide = slide.notes_slide
+            text_frame = notes_slide.notes_text_frame
+            text_frame.text = SPEAKER_NOTES[i]
+
 
 def set_slide_bg(slide, color):
     bg = slide.background
@@ -453,6 +516,7 @@ def create_presentation():
     p3.font.color.rgb = SECONDARY
     p3.alignment = PP_ALIGN.CENTER
 
+    add_speaker_notes(prs)
     return prs
 
 

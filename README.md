@@ -6,15 +6,21 @@
 
 ```
 slides/
-  sarcopenia_lecture_2025.pptx   # 講演スライド（20枚・30分想定）
+  sarcopenia_lecture_2025.pptx   # 講演スライド（20枚・30分想定・スピーカーノート付き）
 
 docs/
   research/
     sarcopenia_lecture_research.md  # 調査資料・データ・参考文献
   story/
     referral_story.md               # 患者紹介ストーリー（5幕構成）
+  speaker_notes/
+    speaker_notes.md                # 発表者用スピーカーノート（全20枚）
   handouts/
+    README.md                       # 配布物一覧・印刷ガイド
+    lecture_summary.md              # 配布用講演要点
     referral_checklist.md           # 配布用紹介トリガーチェックリスト
+    awgs2025_diagnosis_flow.md      # 配布用AWGS 2025診断フロー
+    faq.md                          # 配布用よくある質問
 
 scripts/
   generate_slides.py                # スライド生成スクリプト
@@ -46,6 +52,17 @@ python3 scripts/generate_slides.py
 | 5 | 在宅医療介入・ケース・紹介 | 7分 |
 
 参考資料：`uploads/サルコペニア・フレイル 最新アップデート 2026 (2).pdf` の内容を統合
+
+## 配布用資料
+
+講演会当日に配布する4点セット：
+
+1. **講演要点**（`docs/handouts/lecture_summary.md`）
+2. **紹介チェックリスト**（`docs/handouts/referral_checklist.md`）
+3. **AWGS 2025診断フロー**（`docs/handouts/awgs2025_diagnosis_flow.md`）
+4. **よくある質問**（`docs/handouts/faq.md`）
+
+発表者用の詳細ノートは `docs/speaker_notes/speaker_notes.md` および PPTX内のスピーカーノートを参照。
 
 ## 主要データ出典
 
